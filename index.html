@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kriz Provası</title>
+<meta name="description" content="Halkla ilişkiler öğrencileri için kriz iletişimi uygulama alanı: senaryolar, strateji bulucu ve basın açıklaması kontrolü.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316243f'/%3E%3Cpath d='M9 8h14v11h-7l-5 5v-5H9z' fill='%23ffd84d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..110,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --zemin:#e9edf2; --kagit:#ffffff; --murekkep:#16243f; --soluk:#51607a; --cizgi:#c9d2de;
+  --alarm:#c93a1a; --alarm-acik:#fbe6df; --sari:#ffd84d; --iyi:#17694d; --iyi-acik:#dff0e8; --orta:#8a5a00; --orta-acik:#fdf0cf;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--zemin);color:var(--murekkep);font:400 17px/1.6 Archivo,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:clamp(2.5rem,6.2vw,4.5rem);font-weight:800;font-stretch:80%}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:750;font-stretch:85%}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0;max-width:66ch}
+a{color:inherit}
+.sar{width:min(1120px,100% - 40px);margin-inline:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--alarm);outline-offset:2px}
+
+.ust{position:sticky;top:0;z-index:5;background:var(--murekkep);color:#fff}
+.ust .sar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:60px}
+.marka{font-weight:800;font-stretch:85%;font-size:1.2rem;text-decoration:none;white-space:nowrap}
+.ust nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.ust nav a{padding:10px 12px;text-decoration:none;white-space:nowrap;font-size:.95rem;color:#d5deec}
+.ust nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
+
+.btn{display:inline-block;border:2px solid var(--murekkep);background:var(--murekkep);color:#fff;font-weight:650;padding:11px 20px;border-radius:6px;cursor:pointer;text-decoration:none}
+.btn:hover{background:#263a61}
+.btn.bos{background:transparent;color:var(--murekkep)}
+.btn.bos:hover{background:#dbe2eb}
+.dizi{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+.giris{padding:64px 0 72px}
+.giris .sar{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.giris p{font-size:1.15rem;margin:22px 0 30px;max-width:48ch}
+.telefon{background:var(--murekkep);border-radius:22px;padding:22px 16px;color:#fff}
+.telefon .saat{font-size:2.6rem;font-weight:700;font-stretch:80%;text-align:center;line-height:1;margin:4px 0 18px;font-variant-numeric:tabular-nums}
+.bildirim{background:#fff;color:var(--murekkep);border-radius:12px;padding:11px 14px;margin-top:8px;font-size:.95rem;line-height:1.4}
+.bildirim b{display:flex;justify-content:space-between;font-size:.85rem}
+.bildirim b span{font-weight:400;color:var(--soluk)}
+.bildirim.son{background:var(--sari)}
+
+section.bolum{padding:72px 0}
+.beyaz{background:var(--kagit)}
+.bas{margin-bottom:32px}
+.bas p{margin-top:12px;color:var(--soluk)}
+
+/* prova */
+.senaryolar{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.sen{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--zemin);border:2px solid transparent;border-radius:10px;padding:22px;cursor:pointer}
+.sen:hover{border-color:var(--murekkep)}
+.sen small{color:var(--soluk);font-size:.95rem}
+.sen .en{margin-top:auto;padding-top:8px;font-weight:650;font-size:.95rem}
+.secenek-satir{display:flex;gap:10px;align-items:center;margin-top:20px}
+.secenek-satir input{width:20px;height:20px;accent-color:var(--murekkep)}
+.masa{display:grid;grid-template-columns:270px 1fr;gap:40px;align-items:start}
+.yan{position:sticky;top:84px;background:var(--zemin);border-radius:10px;padding:20px}
+.guven-sayi{font-size:3.4rem;font-weight:800;font-stretch:80%;line-height:1;font-variant-numeric:tabular-nums}
+.cubuk{height:10px;background:#cfd7e2;border-radius:5px;overflow:hidden;margin:10px 0 6px}
+.cubuk i{display:block;height:100%;background:var(--murekkep);transition:width .5s}
+.yan ol{list-style:none;margin:18px 0 0;padding:0;font-size:.95rem}
+.yan li{padding:7px 0;border-top:1px solid var(--cizgi);color:var(--soluk)}
+.yan li.simdi{color:var(--murekkep);font-weight:700}
+.zaman{font-weight:650;color:var(--alarm)}
+.durum{margin:8px 0 22px;font-size:1.1rem}
+.secenekler{display:grid;gap:10px;margin-top:18px}
+.sec{text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:8px;padding:14px 16px;cursor:pointer;line-height:1.5}
+.sec:hover:not(:disabled){border-color:var(--murekkep)}
+.sec:disabled{cursor:default;color:var(--soluk)}
+.sec.p0{border-color:var(--alarm);background:var(--alarm-acik);color:var(--murekkep)}
+.sec.p1{border-color:var(--orta);background:var(--orta-acik);color:var(--murekkep)}
+.sec.p2{border-color:var(--iyi);background:var(--iyi-acik);color:var(--murekkep)}
+.geri{margin-top:22px;padding:20px;background:var(--zemin);border-radius:8px}
+.geri .yanki{margin:12px 0 18px;padding-left:14px;border-left:4px solid var(--sari);font-size:.98rem}
+.sayac{font-variant-numeric:tabular-nums;font-weight:700}
+.olcut{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 32px;margin:26px 0}
+.karar{border-top:1px solid var(--cizgi);padding:14px 0}
+.karar p{color:var(--soluk)}
+
+/* form araçları */
+.arac{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 24px}
+legend,label.et{font-weight:700;display:block;margin-bottom:8px;padding:0}
+.rad{display:flex;gap:10px;padding:8px 0;align-items:flex-start;cursor:pointer}
+.rad input{width:19px;height:19px;margin:4px 0 0;flex:none;accent-color:var(--murekkep)}
+.sonuc{background:var(--murekkep);color:#fff;border-radius:12px;padding:28px}
+.sonuc h3{font-size:1.7rem;font-stretch:85%;margin:4px 0 12px}
+.sonuc blockquote{margin:18px 0 0;background:#fff;color:var(--murekkep);border-radius:8px;padding:16px}
+.sonuc .not{margin-top:16px;color:#cdd8e8;font-size:.96rem}
+textarea,input[type=text]{width:100%;border:2px solid var(--cizgi);border-radius:8px;padding:12px 14px;background:#fff}
+textarea{min-height:290px;resize:vertical;line-height:1.55}
+.alt-bilgi{display:flex;justify-content:space-between;color:var(--soluk);font-size:.95rem;margin:6px 0 16px}
+.liste{list-style:none;padding:0;margin:0}
+.liste li{display:grid;grid-template-columns:74px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--cizgi)}
+.liste small{display:block;color:var(--soluk);font-size:.95rem;line-height:1.45}
+.rozet{font-weight:700;font-size:.9rem;padding-top:2px}
+.rozet.v{color:var(--iyi)} .rozet.y{color:var(--alarm)}
+
+.hakkinda{display:grid;grid-template-columns:1fr 1fr;gap:40px 56px}
+.hakkinda h3{margin-bottom:10px}
+.hakkinda p+p{margin-top:12px}
+.kanit{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:12px 32px;align-items:center;background:var(--zemin);border-radius:12px;padding:28px}
+.kanit strong{font-size:clamp(2.6rem,6vw,4rem);font-weight:800;font-stretch:80%;line-height:1;white-space:nowrap}
+.kaynak{grid-column:1/-1}
+.kaynak li{margin-bottom:10px;overflow-wrap:anywhere}
+.kaynak ul{padding-left:20px;margin:0}
+footer{background:var(--murekkep);color:#d5deec;padding:32px 0;font-size:.95rem}
+[hidden]{display:none!important}
+
+@media(max-width:820px){
+  .ust .sar{flex-direction:column;align-items:flex-start;gap:0;padding-top:10px}
+  .ust nav{width:calc(100% + 16px);margin-left:-8px}.ust nav a{padding:10px 8px;font-size:.92rem}
+  html{scroll-padding-top:100px}
+  .giris{padding:40px 0 48px}
+  .giris .sar,.masa,.arac,.hakkinda{grid-template-columns:1fr;gap:32px}
+  .senaryolar,.olcut{grid-template-columns:1fr}
+  section.bolum{padding:52px 0}
+  .yan{position:static}.yan ol{display:none}
+  .kanit{grid-template-columns:1fr;padding:22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cubuk i{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="ust"><div class="sar">
+  <a class="marka" href="#ust">Kriz Provası</a>
+  <nav aria-label="Bölümler">
+    <a href="#prova">Prova</a><a href="#strateji">Strateji bulucu</a><a href="#aciklama">Atölye</a><a href="#proje">Hakkında</a>
+  </nav>
+</div></header>
+
+<main id="ust">
+<div class="giris"><div class="sar">
+  <div>
+    <h1>İlk krizini iş yerinde değil, burada yaşa.</h1>
+    <p>Kriz Provası, halkla ilişkiler öğrencileri için bir uygulama alanıdır. Kurumun sözcüsü sensin: karar ver, kamuoyunun tepkisini gör, neyi daha iyi yapabileceğini öğren.</p>
+    <div class="dizi"><a class="btn" href="#prova">Provaya başla</a><a class="btn bos" href="#aciklama">Açıklamamı kontrol et</a></div>
+  </div>
+  <div class="telefon" role="img" aria-label="Temsili telefon ekranı: kriz başlarken arka arkaya gelen bildirimler">
+    <div class="saat">08.47</div>
+    <div class="bildirim"><b>Müşteri hizmetleri <span>08.31</span></b>Aynı videoyu soran 14 kişi aradı. Ne diyelim?</div>
+    <div class="bildirim"><b>Sosyal medya ekibi <span>08.39</span></b>Video 40 bin izlenmeyi geçti, altına yorum yağıyor.</div>
+    <div class="bildirim son"><b>Yerel gazete <span>08.46</span></b>Haberi 09.30’da giriyoruz. Bir açıklamanız olacak mı?</div>
+  </div>
+</div></div>
+
+<section class="bolum beyaz" id="prova"><div class="sar" id="provaAlan"></div></section>
+
+<section class="bolum" id="strateji"><div class="sar">
+  <div class="bas"><h2>Bu krizde hangi strateji uygun?</h2>
+  <p>Üç soruyu cevapla. Öneri, Coombs’un Durumsal Kriz İletişimi Kuramı’na (SCCT) göre verilir: kamuoyu kurumu ne kadar sorumlu görüyorsa, kurumun o kadar çok sorumluluk alması gerekir.</p></div>
+  <div class="arac">
+    <form id="sForm">
+      <fieldset><legend>Ne oldu?</legend>
+        <label class="rad"><input type="radio" name="tur" value="soylenti" checked><span>Kurum hakkında asılsız bir söylenti yayıldı</span></label>
+        <label class="rad"><input type="radio" name="tur" value="magdur"><span>Doğal afet, sabotaj ya da dışarıdan bir saldırı yaşandı</span></label>
+        <label class="rad"><input type="radio" name="tur" value="kaza"><span>Teknik bir arıza kazaya ya da hatalı ürüne yol açtı</span></label>
+        <label class="rad"><input type="radio" name="tur" value="onlenebilir"><span>İnsan hatası, ihmal ya da kural ihlali var</span></label>
+      </fieldset>
+      <fieldset><legend>Kurum daha önce benzer bir kriz yaşadı mı?</legend>
+        <label class="rad"><input type="radio" name="gecmis" value="0" checked><span>Hayır</span></label>
+        <label class="rad"><input type="radio" name="gecmis" value="1"><span>Evet</span></label>
+      </fieldset>
+      <fieldset><legend>Krizden önceki itibarı nasıldı?</legend>
+        <label class="rad"><input type="radio" name="itibar" value="0" checked><span>İyi ya da nötr</span></label>
+        <label class="rad"><input type="radio" name="itibar" value="1"><span>Kötü</span></label>
+      </fieldset>
+    </form>
+    <div class="sonuc" id="sSonuc" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="bolum beyaz" id="aciklama"><div class="sar">
+  <div class="bas"><h2>Açıklama atölyesi</h2>
+  <p>Yazdığın basın açıklamasını yapıştır. Araç, iyi bir ilk açıklamada bulunması beklenen altı öğeyi ve riskli ifadeleri arar. Metnin bu sayfadan dışarı gönderilmez.</p></div>
+  <div class="arac">
+    <div>
+      <label class="et" for="metin">Basın açıklaman</label>
+      <textarea id="metin" placeholder="Örneğin: Bugün saat 08.15’te sosyal medyada paylaşılan videodan haberdar olduk…"></textarea>
+      <div class="alt-bilgi"><span id="kelime">0 kelime</span><span>Önerilen: 60–180 kelime</span></div>
+      <div class="dizi"><button class="btn" id="kontrol">Kontrol et</button><button class="btn bos" id="zayif">Zayıf örnek yükle</button><button class="btn bos" id="guclu">Güçlü örnek yükle</button></div>
+    </div>
+    <div id="aSonuc" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="bolum" id="proje" style="padding-bottom:88px"><div class="sar">
+  <div class="bas"><h2>Proje hakkında</h2></div>
+  <div class="hakkinda">
+    <div class="kanit" style="background:#fff"><strong>11 / 11</strong><p>Görüşülen 11 özel firmanın tamamı ve 5 halkla ilişkiler ajansı, mezunların yeterli pratik bilgiye sahip olmadığını söylüyor (Özcan vd., 2020, s. 47).</p></div>
+    <div><h3>Eksik</h3>
+      <p>Bu projenin çıkış noktası, kriz iletişiminde uygulama eksikliğidir. Kuram okuyarak öğrenilir; baskı altında karar vermek ve açıklama yazmak ise deneyerek gelişir.</p>
+      <p>Bir devlet üniversitesinde 24 son sınıf öğrencisiyle yapılan görüşmelerde de öğrenciler dersleri fazla kuramsal bulduklarını ve uygulama eksikliği yaşadıklarını belirtiyor (Özer ve Özer, 2026).</p></div>
+    <div><h3>Çözüm</h3>
+      <p>Kriz Provası, kriz iletişimini risksiz bir ortamda denemeyi sağlar. Öğrenci dört kurgusal krizi yönetir, duruma uygun stratejiyi bulur ve kendi açıklamasını kontrol eder.</p>
+      <p>Site ücretsizdir, üyelik istemez, telefonda çalışır. Derste grup çalışması olarak da kullanılabilir.</p></div>
+    <div><h3>Kimler için?</h3>
+      <p>Halkla ilişkiler ve reklamcılık öğrencileri, kriz iletişimi dersinde uygulama yaptırmak isteyen öğretim elemanları ve işe yeni başlayan iletişim çalışanları.</p></div>
+    <div><h3>Sınırlılıklar</h3>
+      <p>Senaryolar kurgusaldır. Güven puanı öğretim amacıyla belirlenmiştir, bilimsel bir ölçüm değildir. Açıklama atölyesi yapay zekâ kullanmaz; belirli sözcük kalıplarını arar ve anlamı değerlendirmez. Bu yüzden son kararı insan vermelidir.</p></div>
+    <div class="kaynak"><h3>Kaynakça</h3><ul>
+      <li>Coombs, W. T. (2007). Protecting organization reputations during a crisis: The development and application of situational crisis communication theory. <i>Corporate Reputation Review, 10</i>(3), 163–176. <a href="https://doi.org/10.1057/palgrave.crr.1550049">https://doi.org/10.1057/palgrave.crr.1550049</a></li>
+      <li>Kişisel Verileri Koruma Kurulu. (2019). <i>Kişisel veri ihlali bildirim usul ve esaslarına ilişkin 24.01.2019 tarihli ve 2019/10 sayılı karar</i>. <a href="https://www.kvkk.gov.tr/Icerik/5362/Veri-Ihlali-Bildirimi">https://www.kvkk.gov.tr/Icerik/5362/Veri-Ihlali-Bildirimi</a></li>
+      <li>Özcan, H., Işık, T., Dünya, P. ve Kocabaş, İ. (2020). Türkiye’deki özel firmaların ve halkla ilişkiler ajanslarının halkla ilişkiler mezunlarına bakış açıları ve halkla ilişkiler çalışanlarından beklentileri. <i>Türkiye Mesleki ve Sosyal Bilimler Dergisi</i>, (3), 37–53. <a href="https://doi.org/10.46236/jovosst.724488">https://doi.org/10.46236/jovosst.724488</a></li>
+      <li>Özer, N. P. ve Özer, B. (2026). Halkla ilişkiler ve reklamcılık bölümü öğrencilerinin mezuniyet sonrası düşünceleri üzerine nitel bir araştırma. <i>Erciyes İletişim Dergisi, 13</i>(1), 385–411. <a href="https://dergipark.org.tr/tr/download/article-file/5130168">https://dergipark.org.tr/tr/download/article-file/5130168</a></li>
+    </ul></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="sar" id="kunye"></div></footer>
+
+<script>
+/* ---------- ÖĞRENCİ BİLGİSİ: tırnakların içini doldur ---------- */
+const OGRENCI = { ad: "Miran Öner", numara: "", ders: "" };
+/* --------------------------------------------------------------- */
+
+const $ = s => document.querySelector(s);
+const OLCUTLER = ["Hız", "Empati ve sorumluluk", "Şeffaflık", "Takip"];
+const ADIMLAR = ["İlk saat", "İlk açıklama", "Basının sorusu", "Bir hafta sonra"];
+// her seçenek: [puan 0-2, metin, geri bildirim, kamuoyu tepkisi]
+const SENARYOLAR = [
+ {id:"gida", ad:"Paketten çıkan plastik parça", ozet:"Bir kuru meyve markasının paketinden plastik çıktığını gösteren video yayılıyor.",
+  kume:"Kaza kümesi", neden:"Teknik bir üretim hatası söz konusu. Kamuoyu kurumu kısmen sorumlu görür. Sorumluluk almak ve somut adım göstermek gerekir.",
+  adim:[
+   {d:"Saat 08.47. Müşterinin videosu 40 bin izlenmeyi geçti. Üretim müdürü “akşama kadar inceleriz” diyor. Yerel gazete 09.30’da haberi girecek.", s:[
+     [2,"“Videoyu gördük, inceliyoruz, 12.00’de bilgi vereceğiz” diyen kısa bir mesaj paylaşırım.","Tüm bilgiyi beklemeden konuştun ve bir saat verdin. Bu, bilgi boşluğunu söylentinin doldurmasını önler.","“En azından ses verdiler. 12’yi bekliyorum.”"],
+     [1,"Önce müşteriye özelden ulaşır, kamuya açık mesajı inceleme bitince veririm.","Müşteriye ulaşmak doğru. Ancak videoyu izleyen binlerce kişi sessizlik görüyor.","“Müşteriyi aramışlar ama bize bir şey diyen yok.”"],
+     [0,"Videonun kaldırılması için platforma şikâyette bulunurum.","Kaldırma girişimi duyulursa ikinci bir kriz çıkar ve kurum bir şey saklıyor gibi görünür.","“Videoyu sildirmeye çalışıyorlar, kaydedin!”"]]},
+   {d:"Saat 11.40. İnceleme, bir paketleme makinesinin plastik kapağının kırıldığını gösterdi. Açıklamanın ilk cümlesini seç.", s:[
+     [0,"“Ürünlerimiz en yüksek kalite standartlarında üretilmektedir.”","Olayı görmezden gelen kalite cümlesi, zarar gören kişiye önemsenmediğini hissettirir.","“Kalite dedikleri plastik herhâlde.”"],
+     [2,"“Paketinden plastik parça çıkan müşterimizden ve kaygılanan herkesten özür dileriz.”","Önce insandan söz ettin ve sorumluluğu kabul ettin. Teknik ayrıntı bundan sonra gelmeli.","“Lafı dolandırmadan özür dilemişler.”"],
+     [1,"“Bir makine arızası nedeniyle istenmeyen bir durum yaşanmıştır.”","Neden doğru ama edilgen dil sorumluluğu gizliyor, etkilenen kişi de cümlede yok.","“‘Yaşanmıştır’ ne demek, siz yaptınız.”"]]},
+   {d:"Saat 14.00. Gazeteci soruyor: “Aynı makineden kaç paket çıktı? Diğerleri güvenli mi?” Kesin sayı henüz belli değil.", s:[
+     [1,"“Sayıyı bilmiyoruz, belli olunca açıklarız.”","Dürüst bir cevap. Ancak tüketicinin bugün ne yapacağını söylemiyor.","“Peki evdeki paketi yiyelim mi?”"],
+     [0,"“Bunun tek bir pakete özgü olduğundan eminiz.”","Doğrulanmamış kesinlik risklidir. İkinci paket çıkarsa bütün güven kaybolur.","“Benimkinden de çıktı. Hani tekti?”"],
+     [2,"“Kesin sayıyı bilmiyoruz. O günkü partiyi geri çağırdık, parti numarasını yayımlıyoruz.”","Bilmediğini söyledin, bildiğini paylaştın ve insanlara yapacakları işi gösterdin.","“Numaraya baktım, benimki o partiden değil. Rahatladım.”"]]},
+   {d:"Bir hafta geçti. Konu gündemden düştü. Yönetim “artık hatırlatmayalım” diyor.", s:[
+     [2,"İncelemenin sonucunu ve değişen kontrol adımlarını kısa bir metinle duyururum.","Verdiğin sözü kapattın. Bir sonraki krizde kurumun sözüne inanılmasını bu sağlar.","“Sonucu da paylaşmışlar, helal olsun.”"],
+     [0,"Konuyu kapatır, yeni kampanyaya geçerim.","Yanıtsız kalan soru, ilk fırsatta yeniden açılır.","“Plastik işi ne oldu, unutturdular.”"],
+     [1,"Yalnızca soran olursa bilgi veririm.","Bilgi hazır ama ulaşan az. Söz verdiğin herkese aynı bilgiyi vermelisin.","“Sordum söylediler, keşke herkese yazsalar.”"]]}
+  ]},
+ {id:"veri", ad:"Yanlış adrese giden liste", ozet:"Bir üniversite biriminde çalışan, öğrencilerin kişisel bilgilerini yanlışlıkla toplu e-postayla gönderiyor.",
+  kume:"Önlenebilir küme", neden:"İnsan hatası var ve kurum yüksek ölçüde sorumlu görülür. SCCT burada yeniden inşa stratejisini, yani özür ve telafiyi önerir.",
+  adim:[
+   {d:"Saat 16.10. 1.200 öğrencinin adı ve telefon numarası bulunan dosya bir öğrenci grubuna gitti. Ekran görüntüleri dolaşıyor.", s:[
+     [1,"Bilgi işlem ve hukuk biriminden yazılı görüş ister, sonra açıklama yaparım.","Bu birimler gerekli. Ama görüş beklerken etkilenenleri habersiz bırakma; işleri birlikte yürüt.","“Numaram dolaşıyor, okuldan tık yok.”"],
+     [2,"Dosyaya erişimi kapattırır, etkilenen öğrencilere aynı gün doğrudan bilgi veririm.","Önce zararı sınırladın, sonra haberi ilk duyması gereken kişilere ilettin.","“Haberi okuldan aldım, ekran görüntüsünden değil.”"],
+     [0,"Gruptakilerden dosyayı silmelerini rica eder, konuyu büyütmem.","Olayı gizlemek zararı durdurmaz. Kurum ayrıca bildirim yükümlülüğünü de yerine getirmemiş olur.","“‘Kimseye söylemeyin’ mi dediler?”"]]},
+   {d:"Saat 18.00. Öğrencilere gidecek mesajın ana cümlesini seç.", s:[
+     [2,"“Hata bizim. Bilgilerinizi koruyamadığımız için özür dileriz. Paylaşılan bilgiler ad ve telefon numaranızdır.”","Sorumluluk açık, özür net ve hangi bilginin sızdığı belli.","“Neyin sızdığını yazmaları iyi oldu.”"],
+     [0,"“Bir personelimizin dikkatsizliği sonucu oluşan durumla ilgili işlem başlatılmıştır.”","Suçu bir çalışana yüklemek kurumu aklamaz. Öğrenci bilgisini kuruma emanet etti.","“Suçu memura atıp kurtulmuşlar.”"],
+     [1,"“Yaşanan durumdan dolayı üzgünüz, gerekli önlemler alınmaktadır.”","Üzüntü var ama ne olduğu ve hangi önlemin alındığı belli değil.","“Hangi önlem? Hangi durum?”"]]},
+   {d:"Ertesi sabah. Bir gazeteci soruyor: “Kişisel Verileri Koruma Kurulu’na bildirdiniz mi?” Bildirim formu hazırlanıyor.", s:[
+     [0,"“Bu, kurum içi bir konudur. Yorum yapmıyoruz.”","“Yorum yok” cevabı çoğu kişide “saklanan bir şey var” izlenimi bırakır.","“Yorum yoksa sorun var.”"],
+     [2,"“Bildirimi hazırlıyoruz, 72 saatlik süre içinde yapacağız ve yapınca duyuracağız.”","Süreci olduğu gibi anlattın. Kurul kararına göre ihlal en geç 72 saat içinde bildirilmelidir.","“Süreci biliyorlar, takip edeceğim.”"],
+     [1,"“Yasal yükümlülüklerimizin tümünü yerine getiriyoruz.”","Yanlış değil ama soruya cevap vermiyor. Gazeteci aynı soruyu tekrar sorar.","“Yani bildirdiniz mi, bildirmediniz mi?”"]]},
+   {d:"Bir hafta sonra. Bazı öğrenciler tanımadıkları numaralardan arandıklarını söylüyor.", s:[
+     [1,"Öğrencilere bilinmeyen numaralara dikkat etmelerini hatırlatırım.","Uyarı yararlı ama yükü öğrenciye bırakıyor. Kurumun kendi adımı eksik.","“Biz dikkat edelim, siz ne yapıyorsunuz?”"],
+     [0,"Aramaların bu olayla ilgisinin kanıtlanmadığını açıklarım.","Teknik olarak doğru olabilir. Yine de mağduru suçlayan bir savunma gibi okunur.","“Bir de bize kanıtlayın diyorlar.”"],
+     [2,"Destek hattı açar, toplu e-postada ikinci onay kuralını getirdiğimizi duyururum.","Hem etkilenenlere destek verdin hem de hatanın tekrarını zorlaştırdın.","“Aradım, yardımcı oldular. Kural da mantıklı.”"]]}
+  ]},
+ {id:"soylenti", ad:"Oteldeki zehirlenme söylentisi", ozet:"Bir otelde toplu zehirlenme olduğu yazılıyor. Ancak otelde böyle bir vaka yok.",
+  kume:"Mağdur kümesi", neden:"Kurum asılsız bir söylentinin hedefi. SCCT, elde kanıt varsa reddetme stratejisini uygun görür.",
+  adim:[
+   {d:"Saat 21.20. “Otelde 30 kişi zehirlendi” paylaşımı hızla yayılıyor. Resepsiyona telefonlar geliyor.", s:[
+     [0,"Paylaşım yapan hesaba dava açacağımızı duyururum.","Bilgi vermeden tehdit etmek dikkati paylaşıma çeker. İnsanlar hâlâ doğruyu bilmiyor.","“Dava açıyorlarsa kesin bir şey var.”"],
+     [2,"Mutfak, resepsiyon ve sağlık birimlerinden bilgiyi doğrular, 30 dakika içinde ilk mesajı veririm.","Hızlı davrandın ama reddetmeden önce doğruladın. Yanlış çıkan bir yalanlama söylentiden çok zarar verir.","“Hemen araştırıp yazmışlar.”"],
+     [1,"Hemen “tamamen yalan” yazarım, sonra araştırırım.","Hızlısın ama kanıtın yok. Tek bir hasta çıkarsa sözün boşa düşer.","“Bu kadar çabuk nasıl emin oldular?”"]]},
+   {d:"Saat 21.50. Bilgi doğrulandı: hastaneye başvuran misafir yok. Açıklamanı seç.", s:[
+     [1,"“Söz konusu iddialar gerçek dışıdır, itibar etmeyiniz.”","Reddediyorsun ama neden inanılacağını söylemiyorsun. Kaygılanan yakınlar da cümlede yok.","“Siz öyle diyorsunuz da…”"],
+     [0,"“Rakiplerimizin karalama kampanyasıyla karşı karşıyayız.”","Kanıtsız suçlama yeni bir tartışma açar ve asıl soruyu cevapsız bırakır.","“Şimdi de rakipleri mi suçluyorlar?”"],
+     [2,"“Yakınları için kaygılananları anlıyoruz. Bu akşam rahatsızlanan ya da hastaneye başvuran misafirimiz yok.”","Kaygıyı tanıdın ve doğrulanabilir bir bilgi verdin.","“Annem orada kalıyor, içim rahatladı.”"]]},
+   {d:"Saat 22.30. Bir muhabir mutfağın görüntülerini ve son denetim raporunu istiyor.", s:[
+     [2,"Raporu paylaşır, sabah mutfakta çekim için randevu veririm.","Kanıt gösteren kurum, söylentiyi yalanlamaktan fazlasını yapar.","“Raporu koymuşlar, konu kapandı.”"],
+     [1,"Raporun bir özetini sözlü olarak aktarırım.","Bilgi verdin ama belge göstermedin. Muhabir haberine “iddia etti” yazar.","“Belge varsa neden göstermiyorlar?”"],
+     [0,"Gizlilik nedeniyle belge paylaşamayacağımı söylerim.","Lehine olan belgeyi gerekçesiz saklamak söylentiyi güçlendirir.","“Denetimden kaldılar demek ki.”"]]},
+   {d:"Bir hafta sonra. Eski paylaşım hâlâ arama sonuçlarında çıkıyor.", s:[
+     [0,"Çalışanlardan olumlu yorum yazmalarını isterim.","Sahte yorum etik değildir ve ortaya çıkarsa gerçek bir kriz başlatır.","“Yorumların hepsi aynı gün yazılmış.”"],
+     [2,"Doğru bilgiyi sitemizde tutar, paylaşımı yapan hesaplardan düzeltme rica ederim.","Arayan kişi doğru bilgiyi bulabilir. Düzeltmeyi tehditle değil, bilgiyle istedin.","“Yanlışmış, paylaşımımı düzelttim.”"],
+     [1,"Söylentinin kendiliğinden unutulmasını beklerim.","Bazen işe yarar ama arama sonuçları unutmaz.","“Bu otelde zehirlenme olmamış mıydı?”"]]}
+  ]},
+ {id:"personel", ad:"Mağazada kaydedilen tartışma", ozet:"Bir market çalışanının engelli bir müşteriye kötü davrandığı görüntü paylaşılıyor.",
+  kume:"Önlenebilir küme", neden:"Kurumun denetleyebileceği bir davranış söz konusu. SCCT, özür ve telafi içeren yeniden inşa stratejisini önerir.",
+  adim:[
+   {d:"Cumartesi, saat 19.05. Görüntü gündemde. Genel müdüre ulaşılamıyor, hafta sonu nöbetinde sen varsın.", s:[
+     [1,"Pazartesi sabahı genel müdürle görüşmek üzere dosya hazırlarım.","Hazırlık iyi ama iki gün sessizlik uzun. Kriz planında hafta sonu yetkisi önceden belirlenmeli.","“İki gündür tek kelime yok.”"],
+     [0,"Tüm hesapları yoruma kapatırım.","Yorumları kapatmak tepkiyi başka yere taşır ve kaçıyormuş izlenimi verir.","“Yorumları kapatmışlar, buradan yazalım.”"],
+     [2,"Kriz planındaki yetkiyle kısa bir mesaj yayımlar, müşteriye ulaşmaya çalışırım.","Plan ve yetki varsa hafta sonu engel olmaz. Etkilenen kişiye ulaşmak da ilk iştir.","“Cumartesi akşamı cevap vermeleri iyi.”"]]},
+   {d:"Saat 20.00. İlk açıklama için bir yaklaşım seç.", s:[
+     [0,"“Görüntünün öncesi yayımlanmamıştır, olay göründüğü gibi değildir.”","Eksik bilgiyle müşteriyi suçlamış oldun. Araştırma bitmeden savunmaya geçme.","“Suçlu yine müşteri oldu.”"],
+     [1,"“Bu münferit olay kurum değerlerimizi yansıtmamaktadır.”","Kurumu olaydan ayırmaya çalışan bir kalıp. Özür ve etkilenen kişi eksik.","“Her seferinde ‘münferit’.”"],
+     [2,"“Müşterimize yapılan davranış kabul edilemez. Kendisinden özür diliyoruz.”","Davranışı adıyla andın ve özrü doğrudan ilgili kişiye yönelttin.","“Doğru kişiden özür dilemişler.”"]]},
+   {d:"Pazar. Gazeteci soruyor: “Çalışan işten çıkarıldı mı?” İnceleme sürüyor.", s:[
+     [2,"“İnceleme bitene kadar mağazada görev yapmıyor. Sonucu çarşamba günü açıklayacağız.”","Hem çalışanın hakkını hem kamuoyunun merakını gözettin ve bir tarih verdin.","“Çarşambayı not ettim.”"],
+     [0,"“Evet, hemen kovduk.” Tepkiyi yatıştırmak için böyle söylerim.","Doğru olmayan ya da aceleyle verilen bilgi, hem hukuki hem itibar sorunu doğurur.","“Soruşturmadan mı kovdular?”"],
+     [1,"“Personel konularında bilgi veremiyoruz.”","Gizlilik anlaşılır ama sürecin nasıl işlediğini yine de anlatabilirsin.","“Yani üstünü örtecekler.”"]]},
+   {d:"Bir hafta sonra. İnceleme bitti, müşteri özrü kabul etti.", s:[
+     [1,"Teşekkür mesajı paylaşır ve konuyu kapatırım.","Nazik bir kapanış ama aynı olayın neden tekrarlanmayacağı belli değil.","“İyi de ne değişti?”"],
+     [2,"Bir engelli derneğiyle personel eğitimi başlatır, takvimini duyururum.","Sözü eyleme çevirdin. Takvim vermek kurumun denetlenmesini de sağlar.","“Eğitimi dernekle yapmaları doğru karar.”"],
+     [0,"Müşteriyi reklam filminde oynatmayı teklif ederim.","Mağduriyeti tanıtıma çevirmek özrün içtenliğini yok eder.","“Olayı reklama çevirdiler, inanılmaz.”"]]}
+  ]}
+];
+
+/* ---------- Kayıt ---------- */
+let bellek = {};
+try { bellek = JSON.parse(localStorage.getItem("krizProvasi")) || {}; } catch (e) {}
+const kaydet = () => { try { localStorage.setItem("krizProvasi", JSON.stringify(bellek)); } catch (e) {} };
+
+/* ---------- Prova ---------- */
+const alan = $("#provaAlan");
+let o = null, zamanlayici = null, sureli = false;
+const karistir = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+const ETKI = [-18, 2, 12];
+const sinirla = n => Math.max(0, Math.min(100, n));
+
+function liste(odak) {
+  clearInterval(zamanlayici);
+  alan.innerHTML = `<div class="bas"><h2 tabindex="-1" style="outline:none">Bir kriz seç, masaya otur</h2>
+    <p>Her provada dört karar verirsin. Kamuoyu güveni 60 puanla başlar ve kararlarına göre değişir.</p></div>
+    <div class="senaryolar">${SENARYOLAR.map((s, i) => `<button class="sen" data-i="${i}"><h3>${s.ad}</h3><small>${s.ozet}</small>
+      <span class="en">${s.id in bellek ? "En iyi sonucun: " + bellek[s.id] + " / 100" : "Başla"}</span></button>`).join("")}</div>
+    <label class="secenek-satir"><input type="checkbox" id="sureli" ${sureli ? "checked" : ""}> Süreli prova: her karar için 45 saniye</label>`;
+  alan.querySelectorAll(".sen").forEach(b => b.onclick = () => basla(+b.dataset.i));
+  $("#sureli").onchange = e => sureli = e.target.checked;
+  if (odak) yukari();
+}
+function basla(i) { o = { s: SENARYOLAR[i], i, n: 0, guven: 60, kararlar: [] }; adim(); yukari(); }
+function yukari() { $("#prova").scrollIntoView(); const h = alan.querySelector("h2"); if (h) h.focus({ preventScroll: true }); }
+
+function adim() {
+  const a = o.s.adim[o.n];
+  o.sira = karistir(a.s);
+  alan.innerHTML = `<div class="masa"><aside class="yan"><div>Kamuoyu güveni</div><div class="guven-sayi" id="gs">${o.guven}</div>
+      <div class="cubuk"><i id="gc" style="width:${o.guven}%"></i></div>
+      <ol>${ADIMLAR.map((x, k) => `<li class="${k === o.n ? "simdi" : ""}">${x}</li>`).join("")}</ol></aside>
+    <div><div class="zaman">${ADIMLAR[o.n]} (${o.n + 1} / 4) <span class="sayac" id="sayac"></span></div>
+      <h2 tabindex="-1" style="margin-top:6px;outline:none">${o.s.ad}</h2>
+      <p class="durum">${a.d}</p><h3>Ne yaparsın?</h3>
+      <div class="secenekler">${o.sira.map((s, k) => `<button class="sec" data-k="${k}">${s[1]}</button>`).join("")}</div>
+      <div id="geri" aria-live="polite"></div></div></div>`;
+  alan.querySelectorAll(".sec").forEach(b => b.onclick = () => sec(+b.dataset.k));
+  clearInterval(zamanlayici);
+  if (sureli) {
+    let k = 45; const yaz = () => { const e = $("#sayac"); if (e) e.textContent = `· ${k} sn`; }; yaz();
+    zamanlayici = setInterval(() => { k--; yaz(); if (k <= 0) sec(-1); }, 1000);
+  }
+}
+function sec(k) {
+  clearInterval(zamanlayici);
+  const s = k < 0 ? [0, "Süre doldu, karar verilmedi.", "Kriz anında karar vermemek de bir karardır. Boşluğu başkaları doldurur.", "“Hâlâ açıklama yok.”"] : o.sira[k];
+  const once = o.guven; o.guven = sinirla(o.guven + ETKI[s[0]]);
+  o.kararlar.push({ puan: s[0], metin: s[1], geri: s[2] });
+  $("#gs").textContent = o.guven; $("#gc").style.width = o.guven + "%";
+  alan.querySelectorAll(".sec").forEach(b => { b.disabled = true; if (+b.dataset.k === k) b.classList.add("p" + s[0]); });
+  const fark = o.guven - once;
+  $("#geri").innerHTML = `<div class="geri"><h3>${["Riskli karar", "Kısmen doğru", "Güçlü karar"][s[0]]}: güven ${fark < 0 ? "−" + Math.abs(fark) : "+" + fark}</h3>
+    <p style="margin-top:8px">${s[2]}</p><p class="yanki">${s[3]}</p>
+    <button class="btn" id="ileri">${o.n < 3 ? "Sonraki aşama" : "Sonucu gör"}</button></div>`;
+  $("#ileri").onclick = () => { o.n++; o.n < 4 ? adim() : bitir(); yukari(); };
+  $("#ileri").focus({ preventScroll: true });
+  $("#geri").scrollIntoView({ block: "nearest" });
+}
+function bitir() {
+  const s = o.s, eski = bellek[s.id];
+  if (eski === undefined || o.guven > eski) { bellek[s.id] = o.guven; kaydet(); }
+  const yorum = o.guven >= 90 ? "Kurum krizden güven kazanarak çıktı." : o.guven >= 60 ? "Kurum güvenini korudu, geliştirilecek yerler var." : o.guven >= 35 ? "Kurum güven kaybetti ama toparlanabilir." : "Kriz, verilen kararlarla büyüdü.";
+  const yuzde = [15, 55, 100], soz = ["Zayıf", "Orta", "Güçlü"];
+  alan.innerHTML = `<div class="bas"><h2 tabindex="-1" style="outline:none">${yorum}</h2><p>${s.ad}: son güven puanın <b>${o.guven} / 100</b></p></div>
+    <div class="olcut">${OLCUTLER.map((x, k) => `<div><b>${x}</b>: ${soz[o.kararlar[k].puan]}<div class="cubuk"><i style="width:${yuzde[o.kararlar[k].puan]}%"></i></div></div>`).join("")}</div>
+    <div class="geri" style="margin-bottom:28px"><h3>Kuram ne diyor? ${s.kume}</h3><p style="margin-top:8px">${s.neden}</p></div>
+    ${o.kararlar.map((k, n) => `<div class="karar"><b>${ADIMLAR[n]}:</b> ${k.metin}<p>${k.geri}</p></div>`).join("")}
+    <div class="dizi" style="margin-top:24px"><button class="btn" id="tekrar">Tekrar dene</button><button class="btn bos" id="baska">Başka kriz seç</button><button class="btn bos" id="rapor">Raporu kopyala</button></div>`;
+  $("#tekrar").onclick = () => basla(o.i);
+  $("#baska").onclick = () => liste(true);
+  $("#rapor").onclick = e => kopyala(`Kriz Provası raporu\nSenaryo: ${s.ad}\nGüven puanı: ${o.guven}/100\n${s.kume}: ${s.neden}\n\n` +
+    o.kararlar.map((k, n) => `${ADIMLAR[n]} (${OLCUTLER[n]}: ${soz[k.puan]})\nKarar: ${k.metin}\nDeğerlendirme: ${k.geri}`).join("\n\n"), e.target);
+}
+async function kopyala(t, b) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {
+    const x = document.createElement("textarea"); x.value = t; document.body.append(x); x.select();
+    try { ok = document.execCommand("copy"); } catch (_) {} x.remove();
+  }
+  const eski = "Raporu kopyala"; b.textContent = ok ? "Kopyalandı" : "Kopyalanamadı"; setTimeout(() => b.textContent = eski, 1800);
+}
+
+/* ---------- Strateji bulucu (SCCT) ---------- */
+const STR = {
+  reddet: ["Reddetme", "Söylentinin yanlış olduğunu kanıtla göster. Yalnızca doğruladığın bilgiyi reddet.", "“Paylaşılan bilgi doğru değildir. Konuyla ilgili belgeyi aşağıda kamuoyuna sunuyoruz.”"],
+  bilgi: ["Bilgilendirme", "Ne olduğunu, insanların kendini nasıl koruyacağını ve kurumun ne yaptığını anlat. Kurumun da olaydan etkilendiğini belirtebilirsin.", "“Olaydan biz de etkilendik. Önceliğimiz çalışanlarımızın ve müşterilerimizin güvenliği.”"],
+  azalt: ["Azaltma", "Olayın kasıtlı olmadığını ve boyutunu açıkça anlat. Bunu yaparken etkilenenlerin yaşadığını küçümseme.", "“Arıza beklenmedik biçimde oluştu ve iki saat içinde giderildi. Etkilenen siparişleri yeniliyoruz.”"],
+  insa: ["Yeniden inşa", "Sorumluluğu kabul et, özür dile, zararı telafi et ve tekrarını önleyecek adımı duyur.", "“Hata bizim. Özür dileriz. Zararı karşılıyoruz ve denetim sürecimizi bugün değiştiriyoruz.”"]
+};
+function strateji() {
+  const f = new FormData($("#sForm")), t = f.get("tur"), agir = f.get("gecmis") === "1" || f.get("itibar") === "1";
+  const kume = { soylenti: "Mağdur kümesi", magdur: "Mağdur kümesi", kaza: "Kaza kümesi", onlenebilir: "Önlenebilir küme" }[t];
+  const sorum = { "Mağdur kümesi": "düşük", "Kaza kümesi": "orta", "Önlenebilir küme": "yüksek" }[kume];
+  const k = t === "soylenti" ? "reddet" : t === "magdur" ? (agir ? "azalt" : "bilgi") : t === "kaza" ? (agir ? "insa" : "azalt") : "insa";
+  const not = t === "onlenebilir" ? "Bu kümede geçmiş ve itibar ne olursa olsun öneri değişmez." :
+    t === "soylenti" ? (agir ? "Geçmişi ya da itibarı sorunlu bir kuruma daha zor inanılır. Kanıtı bağımsız bir kaynaktan göstermeye çalış." : "İyi itibar, yalanlamanın inandırıcılığını artırır.") :
+    agir ? "Benzer kriz geçmişi ya da kötü itibar, kurumun daha sorumlu görülmesine yol açar. Bu yüzden öneri bir basamak ağırlaştı." : "Benzer kriz geçmişi ya da kötü itibar olsaydı öneri bir basamak ağırlaşırdı.";
+  $("#sSonuc").innerHTML = `<div>${kume}, algılanan sorumluluk ${sorum}</div><h3>${STR[k][0]}</h3><p>${STR[k][1]}</p>
+    <blockquote>${STR[k][2]}</blockquote><p class="not">${not}</p><p class="not">Her krizde ilk iş aynıdır: insanlara kendilerini nasıl koruyacaklarını söyle ve kaygılarını tanı.</p>`;
+}
+$("#sForm").onchange = strateji;
+
+/* ---------- Açıklama atölyesi ---------- */
+const OGE = [
+  ["Zaman ve olay", /\b\d{1,2}[.:]\d{2}\b|bugün|\bdün\b|bu sabah|bu akşam|\d{1,2} (ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık)/, "Olayın ne zaman olduğunu ya da ne zaman öğrendiğini yaz."],
+  ["Etkilenen kişiler", /etkilenen|müşteri|öğrenci|misafir|tüketici|yolcu|hasta|aile|yakınlar|çalışanlarımız|vatandaş/, "Kimin etkilendiğini adıyla an."],
+  ["Özür ya da empati", /özür|üzgün|üzüntü|üzül|geçmiş olsun|kaygı|endişe/, "Etkilenenlerin duygusunu tanıyan bir cümle ekle."],
+  ["Somut adım", /durdur|geri çağır|topla(dık|tıyoruz|tıldı|nıyor)|iade|inceleme|inceliyoruz|kapat|görevlendir|yeniliyoruz|başlattık|karşılıyoruz|karşılayaca/, "Kurumun şu anda ne yaptığını söyle."],
+  ["Sonraki bilgi", /(yeniden|tekrar|yeni) bilgi|bilgi vereceğiz|açıklayacağız|paylaşacağız|duyuracağız|bilgilendireceğiz/, "Bir sonraki bilgiyi ne zaman vereceğini belirt."],
+  ["İletişim kanalı", /@|www\.|https?:|telefon|hattı|0?\s?\(?[2-58]\d{2}\)?[ -]\d{3}[ -]?\d{2}/, "Soru soracaklar için telefon, e-posta ya da adres ekle."]
+];
+const RISK = [
+  [/yorum yok|yorum yapm[ıa]/, "“Yorum yok”", "Saklanan bir şey olduğu izlenimi verir. Bilmiyorsan ne zaman öğreneceğini söyle."],
+  [/münferit/, "“Münferit”", "Olayı küçümseyen bir kalıp olarak okunur."],
+  [/yanlış anla/, "“Yanlış anlaşılma”", "Sorumluluğu karşı tarafa yükler."],
+  [/kötü niyetli|karalama|rakip/, "Suçlama", "Kanıtın yoksa yeni bir tartışma başlatır."],
+  [/abart|büyütül/, "“Abartılıyor”", "Etkilenen kişilerin yaşadığını önemsizleştirir."],
+  [/bir daha asla|kesinlikle yaşanmayacak|asla yaşanmayacak/, "Kesin söz", "Tutamayacağın bir söz verme. Bunun yerine aldığın önlemi anlat."],
+  [/en yüksek kalite|sektörün(ün)? (lider|öncü)/, "Tanıtım dili", "Kriz açıklamasında reklam cümlesi samimiyeti azaltır."],
+  [/yasal yollara|dava aç|hukuki haklarımız/, "Tehdit dili", "Önce bilgi ver. Hukuki süreç ilk açıklamanın konusu değildir."]
+];
+const ORNEK = {
+  zayif: "Sektörünün lideri olan firmamız ürünlerini en yüksek kalite standartlarında üretmektedir. Sosyal medyada yer alan münferit olay kötü niyetli kişilerce abartılmaktadır. Konuyla ilgili yorum yapmıyoruz. Yasal yollara başvurma hakkımız saklıdır.",
+  guclu: "Bugün saat 08.15’te, bir müşterimizin paketinden plastik parça çıktığını gösteren videodan haberdar olduk. Müşterimizden ve bu görüntü nedeniyle kaygılanan herkesten özür dileriz.\n\nİlk inceleme, bir paketleme makinesinin plastik kapağının kırıldığını gösterdi. Makineyi durdurduk ve o gün üretilen partiyi geri çağırdık. Elinizdeki paketin parti numarası 0412 ise lütfen ürünü tüketmeyin. Satın aldığınız yere götürdüğünüzde ücretiniz iade edilecek.\n\nİncelemenin sonucunu yarın saat 12.00’de internet sitemizde açıklayacağız.\n\nSorularınız için: iletisim@ornekfirma.example"
+};
+const say = t => (t.trim().match(/\S+/g) || []).length;
+const metin = $("#metin");
+const kelimeYaz = () => $("#kelime").textContent = say(metin.value) + " kelime";
+metin.oninput = kelimeYaz;
+function denetle() {
+  const t = metin.value.toLocaleLowerCase("tr"), n = say(t), c = $("#aSonuc");
+  if (!n) { c.innerHTML = `<p>Kontrol için önce bir metin yaz ya da örneklerden birini yükle.</p>`; return; }
+  const v = OGE.map(x => x[1].test(t)), r = RISK.filter(x => x[0].test(t)), uz = n >= 60 && n <= 180;
+  c.innerHTML = `<h3 style="font-size:1.5rem;margin-bottom:14px">${v.filter(Boolean).length} / 6 öğe bulundu${r.length ? `, ${r.length} riskli ifade var` : ""}</h3><ul class="liste">` +
+    OGE.map((x, i) => `<li><span class="rozet ${v[i] ? "v" : "y"}">${v[i] ? "Var" : "Eksik"}</span><span>${x[0]}${v[i] ? "" : `<small>${x[2]}</small>`}</span></li>`).join("") +
+    `<li><span class="rozet ${uz ? "v" : "y"}">${uz ? "Uygun" : n < 60 ? "Kısa" : "Uzun"}</span><span>Uzunluk: ${n} kelime</span></li>` +
+    r.map(x => `<li><span class="rozet y">Riskli</span><span>${x[1]}<small>${x[2]}</small></span></li>`).join("") + `</ul>`;
+}
+$("#kontrol").onclick = denetle;
+for (const k of ["zayif", "guclu"]) $("#" + k).onclick = () => { metin.value = ORNEK[k]; kelimeYaz(); denetle(); };
+
+/* ---------- Başlat ---------- */
+$("#kunye").textContent = ["Kriz Provası", OGRENCI.ad, OGRENCI.numara, OGRENCI.ders, "Halkla ilişkiler dersi projesi"].filter(Boolean).join(" · ");
+liste(); strateji(); denetle();
+</script>
+</body>
+</html>
